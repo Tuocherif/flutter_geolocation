@@ -1,6 +1,8 @@
 //  Copyright (c) 2018 Loup Inc.
 //  Licensed under Apache License v2.0
 
+import 'dart:ui';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocation/geolocation.dart';
@@ -27,19 +29,19 @@ class _MyAppState extends State<MyApp> {
         tabBar: new CupertinoTabBar(
           items: <BottomNavigationBarItem>[
             new BottomNavigationBarItem(
-              title: new Text('Current'),
+              label: 'Current',
               icon: new Icon(Icons.location_on),
             ),
             new BottomNavigationBarItem(
-              title: new Text('Track'),
+              label:'Track',
               icon: new Icon(Icons.location_searching),
             ),
             new BottomNavigationBarItem(
-              title: new Text('Services'),
+              label: 'Services',
               icon: new Icon(Icons.location_off),
             ),
             new BottomNavigationBarItem(
-              title: new Text('Settings'),
+              label: 'Settings',
               icon: new Icon(Icons.settings_input_antenna),
             ),
           ],
@@ -58,8 +60,8 @@ class _MyAppState extends State<MyApp> {
                   return new Container(
                     color: Colors.white,
                     child: new Center(
-                      child: new FlatButton(
-                        color: Colors.blue,
+                      child: new TextButton(
+                        style: TextButton.styleFrom(),
                         child: Text(
                           "Enable location services",
                           style: TextStyle(color: Colors.white),
